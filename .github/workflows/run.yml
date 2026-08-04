@@ -1,0 +1,31 @@
+name: OCI ARM Instance Provisioner
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'  # 5분마다 자동 실행
+  workflow_dispatch:        # 수동 실행 버튼 생성
+
+jobs:
+  run-bot:
+    runs-runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Install dependencies
+        run: composer install
+
+      - name: Run script
+        env:
+          OCI_CONFIG: ${{ secrets.OCI_CONFIG }}
+          OCI_KEY_FILE: ${{ secrets.OCI_KEY_FILE }}
+          OCI_REGION: ${{ vars.OCI_REGION }}
+          OCI_SHAPE: ${{ vars.OCI_SHAPE }}
+          OCI_CPUS: ${{ vars.OCI_CPUS }}
+          OCI_MEMORY_IN_GBS: ${{ vars.OCI_MEMORY_IN_GBS }}
+          OCI_SUBNET_ID: ${{ vars.OCI_SUBNET_ID }}
+        run: php index.php
