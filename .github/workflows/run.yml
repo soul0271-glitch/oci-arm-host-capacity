@@ -2,12 +2,12 @@ name: OCI ARM Instance Provisioner
 
 on:
   schedule:
-    - cron: '*/5 * * * *'  # 5분마다 자동 실행
-  workflow_dispatch:        # 수동 실행 버튼
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
 
 jobs:
   run-bot:
-     runs-on: ubuntu-latest
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
