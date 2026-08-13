@@ -19,36 +19,25 @@ jobs:
       - name: Install dependencies
         run: composer install --no-cache
 
-      - name: Prepare Config and Run
+      - name: Prepare OCI API Key
         env:
-          RAW_USER_ID: ${{ secrets.OCI_USER_ID }}
-          RAW_TENANCY_ID: ${{ secrets.OCI_TENANCY_ID }}
-          RAW_REGION: ${{ secrets.OCI_REGION }}
-          RAW_KEY_FINGERPRINT: ${{ secrets.OCI_KEY_FINGERPRINT }}
-          RAW_SUBNET_ID: ${{ secrets.OCI_SUBNET_ID }}
-          RAW_IMAGE_ID: ${{ secrets.OCI_IMAGE_ID }}
-          RAW_OCPUS: ${{ secrets.OCI_OCPUS }}
-          RAW_MEMORY_IN_GBS: ${{ secrets.OCI_MEMORY_IN_GBS }}
           KEY_FILE_CONTENT: ${{ secrets.OCI_KEY_FILE }}
         run: |
           mkdir -p ~/.oci
-          printf "%s\n" "$KEY_FILE_CONTENT" > ~/.oci/oci_api_key.pem
+          echo "$KEY_FILE_CONTENT" > ~/.oci/oci_api_key.pem
           chmod 600 ~/.oci/oci_api_key.pem
 
-          export OCI_USER_ID=$(echo "$RAW_USER_ID" | tr -d '\r\n ')
-          export OCI_TENANCY_ID=$(echo "$RAW_TENANCY_ID" | tr -d '\r\n ')
-          export OCI_REGION=$(echo "$RAW_REGION" | tr -d '\r\n ')
-          export OCI_KEY_FINGERPRINT=$(echo "$RAW_KEY_FINGERPRINT" | tr -d '\r\n ')
-          export OCI_SUBNET_ID=$(echo "$RAW_SUBNET_ID" | tr -d '\r\n ')
-          export OCI_IMAGE_ID=$(echo "$RAW_IMAGE_ID" | tr -d '\r\n ')
-          export OCI_OCPUS=$(echo "$RAW_OCPUS" | tr -d '\r\n ')
-          export OCI_MEMORY_IN_GBS=$(echo "$RAW_MEMORY_IN_GBS" | tr -d '\r\n ')
-          export OCI_PRIVATE_KEY_FILENAME="$HOME/.oci/oci_api_key.pem"
+      - name: Set Environment Variables
+        run: |
+          echo "OCI_USER_ID=$(echo '${{ secrets.OCI_USER_ID }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_TENANCY_ID=$(echo '${{ secrets.OCI_TENANCY_ID }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_REGION=$(echo '${{ secrets.OCI_REGION }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_KEY_FINGERPRINT=$(echo '${{ secrets.OCI_KEY_FINGERPRINT }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_SUBNET_ID=$(echo '${{ secrets.OCI_SUBNET_ID }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_IMAGE_ID=$(echo '${{ secrets.OCI_IMAGE_ID }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_OCPUS=$(echo '${{ secrets.OCI_OCPUS }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_MEMORY_IN_GBS=$(echo '${{ secrets.OCI_MEMORY_IN_GBS }}' | tr -d '\r\n ')" >> $GITHUB_ENV
+          echo "OCI_PRIVATE_KEY_FILENAME=$HOME/.oci/oci_api_key.pem" >> $GITHUB_ENV
 
-          php index.php
-
-
-
-
-
-
+      - name: Run script
+        run: php index.php
