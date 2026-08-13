@@ -21,7 +21,7 @@ jobs:
 
       - name: Run script
         env:
-          OCI_USER_OCID: ${{ secrets.OCI_USER_OCID }}
+          OCI_USER_ID: ${{ secrets.OCI_USER_ID }}
           OCI_TENANCY_OCID: ${{ secrets.OCI_TENANCY_OCID }}
           OCI_REGION: ${{ secrets.OCI_REGION }}
           OCI_FINGERPRINT: ${{ secrets.OCI_FINGERPRINT }}
@@ -31,3 +31,4 @@ jobs:
           OCI_OCPUS: ${{ secrets.OCI_OCPUS }}
           OCI_MEMORY_IN_GBS: ${{ secrets.OCI_MEMORY_IN_GBS }}
         run: php index.php
+
