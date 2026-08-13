@@ -25,12 +25,16 @@ jobs:
           OCI_TENANCY_ID: ${{ secrets.OCI_TENANCY_ID }}
           OCI_REGION: ${{ secrets.OCI_REGION }}
           OCI_KEY_FINGERPRINT: ${{ secrets.OCI_KEY_FINGERPRINT }}
-          OCI_KEY_FILE: ${{ secrets.OCI_KEY_FILE }}
+          OCI_PRIVATE_KEY_FILENAME: '/tmp/oci_api_key.pem'
           OCI_SUBNET_ID: ${{ secrets.OCI_SUBNET_ID }}
           OCI_IMAGE_ID: ${{ secrets.OCI_IMAGE_ID }}
           OCI_OCPUS: ${{ secrets.OCI_OCPUS }}
           OCI_MEMORY_IN_GBS: ${{ secrets.OCI_MEMORY_IN_GBS }}
-        run: php index.php
+        run: |
+          echo "${{ secrets.OCI_KEY_FILE }}" > /tmp/oci_api_key.pem
+          chmod 600 /tmp/oci_api_key.pem
+          php index.php
+
 
 
 
